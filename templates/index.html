@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ info.title }} | Google Cloud Technologies Conference</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Experience the leading 1-day developer conference for Google Cloud Technologies. Join us on {{ info.date }} in San Francisco or virtually to explore Serverless, AI/ML, BigQuery, GKE, and cloud security.">
+    <meta name="keywords" content="Google Cloud, GCP, Conference, Vertex AI, Kubernetes, Cloud Run, BigQuery, Firebase, DevOps, Security">
+    <meta name="author" content="Google Cloud Tech Summit Team">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="{{ info.title }} | Google Cloud Technologies Conference">
+    <meta property="og:description" content="Explore Google Cloud Technologies: Serverless, Vertex AI, GKE, BigQuery, and Security. Join us on {{ info.date }}.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost:5000">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Gradient Glows -->
+    <div class="glow-bg glow-blue" aria-hidden="true"></div>
+    <div class="glow-bg glow-purple" aria-hidden="true"></div>
+
+    <header class="app-header">
+        <nav class="container nav-bar" id="navbar-container">
+            <a href="/" class="brand-logo" id="logo-link">
+                <span class="logo-icon-wrapper">
+                    <span class="logo-dot blue"></span>
+                    <span class="logo-dot red"></span>
+                    <span class="logo-dot yellow"></span>
+                    <span class="logo-dot green"></span>
+                </span>
+                <span class="brand-text">GCP<span class="accent-text">Summit</span></span>
+            </a>
+            <div class="header-meta-quick">
+                <span class="quick-meta-item"><i class="fa-regular fa-calendar-days"></i> Oct 14, 2026</span>
+                <span class="quick-meta-item"><i class="fa-solid fa-location-dot"></i> San Francisco & Online</span>
+            </div>
+            <a href="#schedule-section" class="btn btn-primary btn-sm" id="nav-action-btn">View Schedule</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="tagline-badge" id="tagline-badge">
+                        <span class="pulse-icon"></span>
+                        1-Day Immersive Tech Conference
+                    </div>
+                    <h1 class="hero-title">{{ info.title }}</h1>
+                    <p class="hero-description">{{ info.description }}</p>
+                    
+                    <div class="hero-details-grid">
+                        <div class="detail-card" id="detail-card-date">
+                            <div class="detail-icon"><i class="fa-regular fa-calendar-days"></i></div>
+                            <div class="detail-info">
+                                <span class="detail-label">Date</span>
+                                <span class="detail-val">{{ info.date }}</span>
+                            </div>
+                        </div>
+                        <div class="detail-card" id="detail-card-location">
+                            <div class="detail-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div class="detail-info">
+                                <span class="detail-label">Location</span>
+                                <span class="detail-val">{{ info.location }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Countdown -->
+                    <div class="countdown-wrapper" id="countdown-wrapper" data-date="2026-10-14T09:00:00-07:00">
+                        <h3 class="countdown-title">Summit Countdown</h3>
+                        <div class="countdown-timer">
+                            <div class="countdown-unit">
+                                <span class="countdown-num" id="days">00</span>
+                                <span class="countdown-label">Days</span>
+                            </div>
+                            <div class="countdown-divider">:</div>
+                            <div class="countdown-unit">
+                                <span class="countdown-num" id="hours">00</span>
+                                <span class="countdown-label">Hours</span>
+                            </div>
+                            <div class="countdown-divider">:</div>
+                            <div class="countdown-unit">
+                                <span class="countdown-num" id="minutes">00</span>
+                                <span class="countdown-label">Mins</span>
+                            </div>
+                            <div class="countdown-divider">:</div>
+                            <div class="countdown-unit">
+                                <span class="countdown-num" id="seconds">00</span>
+                                <span class="countdown-label">Secs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Schedule Section -->
+        <section class="schedule-section" id="schedule-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Conference Schedule</h2>
+                    <p class="section-subtitle">Plan your learning journey. Toggle categories or search to filter talks instantly.</p>
+                </div>
+
+                <!-- Interactive Filters -->
+                <div class="controls-panel" id="controls-panel">
+                    <div class="search-box-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search talks by title, description, or speaker..." aria-label="Search talks">
+                        <button class="clear-search-btn" id="clear-search-btn" aria-label="Clear search" style="display: none;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="filters-wrapper">
+                        <span class="filter-label">Categories:</span>
+                        <div class="category-chips" id="category-chips">
+                            <button class="chip active" data-category="all" id="chip-all">All Tracks</button>
+                            {% for cat in categories %}
+                                <button class="chip" data-category="{{ cat }}" id="chip-{{ loop.index }}">{{ cat }}</button>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="results-meta" id="results-meta">
+                        Showing <span id="visible-count">8</span> talks
+                    </div>
+                </div>
+
+                <!-- Timeline / Schedule Container -->
+                <div class="timeline-container" id="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    {% for item in schedule %}
+                        {% if item.type == 'talk' %}
+                            <!-- Talk Card -->
+                            <div class="timeline-item type-talk" 
+                                 id="talk-{{ item.id }}" 
+                                 data-title="{{ item.title | lower }}"
+                                 data-description="{{ item.description | lower }}"
+                                 data-categories="{{ item.categories | join(',') | lower }}"
+                                 data-speakers="{% for spk in item.speakers %}{{ spk.first_name | lower }} {{ spk.last_name | lower }} {% endfor %}">
+                                
+                                <div class="timeline-time">
+                                    <div class="time-badge"><i class="fa-regular fa-clock"></i> {{ item.time }}</div>
+                                </div>
+
+                                <div class="timeline-dot"></div>
+
+                                <div class="timeline-card glass-panel talk-card">
+                                    <div class="card-header">
+                                        <div class="category-badges">
+                                            {% for cat in item.categories %}
+                                                <span class="badge badge-cat-{{ cat | replace(' & ', '-') | replace(' ', '-') | lower }}">
+                                                    {{ cat }}
+                                                </span>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="talk-id">Talk #{{ item.id }}</div>
+                                    </div>
+                                    
+                                    <h3 class="talk-title">{{ item.title }}</h3>
+                                    <p class="talk-description">{{ item.description }}</p>
+                                    
+                                    <div class="speakers-section">
+                                        <span class="speakers-label">Speakers:</span>
+                                        <div class="speakers-list">
+                                            {% for speaker in item.speakers %}
+                                                <div class="speaker-pill">
+                                                    <div class="speaker-avatar">
+                                                        {{ speaker.first_name[0] }}{{ speaker.last_name[0] }}
+                                                    </div>
+                                                    <div class="speaker-info">
+                                                        <span class="speaker-name">{{ speaker.first_name }} {{ speaker.last_name }}</span>
+                                                        <a href="{{ speaker.linkedin }}" target="_blank" rel="noopener noreferrer" class="speaker-linkedin" title="LinkedIn Profile" aria-label="LinkedIn profile for {{ speaker.first_name }} {{ speaker.last_name }}">
+                                                            <i class="fa-brands fa-linkedin"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% else %}
+                            <!-- Break / Lunch Card -->
+                            <div class="timeline-item type-break {% if item.is_lunch %}lunch-break{% endif %}" id="{{ item.id }}">
+                                <div class="timeline-time">
+                                    <div class="time-badge"><i class="fa-regular fa-clock"></i> {{ item.time }}</div>
+                                </div>
+
+                                <div class="timeline-dot break-dot"></div>
+
+                                <div class="timeline-card glass-panel break-card {% if item.is_lunch %}lunch-card{% endif %}">
+                                    <div class="break-content">
+                                        <div class="break-icon-wrapper">
+                                            {% if item.is_lunch %}
+                                                <i class="fa-solid fa-utensils"></i>
+                                            {% else %}
+                                                <i class="fa-solid fa-mug-hot"></i>
+                                            {% endif %}
+                                        </div>
+                                        <div class="break-details">
+                                            <h4 class="break-title">{{ item.title }}</h4>
+                                            <span class="break-duration"><i class="fa-regular fa-hourglass-half"></i> {{ item.duration_minutes }} Minutes</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    <!-- No Results Placeholder -->
+                    <div class="no-results-panel glass-panel" id="no-results-panel" style="display: none;">
+                        <div class="no-results-icon"><i class="fa-solid fa-calendar-minus"></i></div>
+                        <h3>No matching sessions found</h3>
+                        <p>Try refining your search keyword or clearing the filters.</p>
+                        <button class="btn btn-outline" id="reset-filters-btn">Reset Filters</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="brand-text">GCP<span class="accent-text">Summit</span> 2026</span>
+                <p class="footer-tagline">Exploring Google Cloud Technologies together.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#hero-section" class="footer-link">Top</a>
+                <a href="#schedule-section" class="footer-link">Schedule</a>
+                <a href="https://cloud.google.com" target="_blank" rel="noopener noreferrer" class="footer-link">Google Cloud <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 GCP Summit. Built for developers. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
